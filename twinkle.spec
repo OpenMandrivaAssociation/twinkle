@@ -1,13 +1,13 @@
 Summary:	Voice Over IP phone using SIP for QT
 Name:		twinkle
-Version:	1.11.0
-Release:	2
+Version:	1.11.1
+Release:	1
 License:	GPLv2+
 Group:		Communications
 Url:		http://twinkle.dolezel.info
 Source0:	https://github.com/LubosD/twinkle/archive/v%{version}.tar.gz
-Patch0:		twinkle-1.11.0-qt6.patch
-Patch1:		twinkle-1.11.0-ilbc-2.0.patch
+Patch0:		twinkle-1.11.1-qt6.patch
+Patch1:		twinkle-1.11.1-ilbc-3.patch
 BuildRequires:	desktop-file-utils
 BuildRequires:	libilbc-devel
 BuildRequires:	magic-devel

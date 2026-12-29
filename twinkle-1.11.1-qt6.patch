@@ -1,14 +1,14 @@
-diff -Nru twinkle-1.11.0.orig/CMakeLists.txt twinkle-1.11.0/CMakeLists.txt
---- twinkle-1.11.0.orig/CMakeLists.txt	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/CMakeLists.txt	2026-09-15 15:39:14.549373198 +0200
+diff -Nru twinkle-1.11.1.orig/CMakeLists.txt twinkle-1.11.1/CMakeLists.txt
+--- twinkle-1.11.1.orig/CMakeLists.txt	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/CMakeLists.txt	2026-12-29 16:47:10.756485366 +0100
 @@ -1,10 +1,14 @@
 -cmake_minimum_required(VERSION 2.8.10...3.22 FATAL_ERROR)
 +cmake_minimum_required(VERSION 3.16...3.31 FATAL_ERROR)
  
  project(twinkle)
  
- set(PRODUCT_VERSION "1.11.0")
- set(PRODUCT_DATE    "February 18, 2022")
+ set(PRODUCT_VERSION "1.11.1")
+ set(PRODUCT_DATE    "December 29, 2026")
 -set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
 +set(CMAKE_CXX_STANDARD 17)
 +set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -33,7 +33,7 @@ diff -Nru twinkle-1.11.0.orig/CMakeLists.txt twinkle-1.11.0/CMakeLists.txt
  OPTION(WITH_G729		"Enable G.729A support" OFF)
  OPTION(WITH_GSM			"Use external GSM library" OFF)
  
-@@ -77,28 +81,22 @@
+@@ -77,13 +81,9 @@
  	${CCRTP_INCLUDE_DIR}
  )
  
@@ -47,6 +47,11 @@ diff -Nru twinkle-1.11.0.orig/CMakeLists.txt twinkle-1.11.0/CMakeLists.txt
 +if (WITH_QT6)
 +	find_package(Qt6 REQUIRED COMPONENTS Widgets Quick LinguistTools)
 +	set(CMAKE_AUTOMOC ON)
+ 
+ 	# Qt requires PIC, and while its CMake package will make sure to enable
+ 	# it for src/gui, we need to do so for libtwinkle as well, since both
+@@ -93,19 +93,17 @@
+ 	set(CMAKE_POSITION_INDEPENDENT_CODE TRUE)
  
  	if (WITH_DBUS)
 -		find_package(Qt5DBus REQUIRED)
@@ -69,9 +74,9 @@ diff -Nru twinkle-1.11.0.orig/CMakeLists.txt twinkle-1.11.0/CMakeLists.txt
  
  if (WITH_ALSA)
  	find_package(ALSA)
-diff -Nru twinkle-1.11.0.orig/src/CMakeLists.txt twinkle-1.11.0/src/CMakeLists.txt
---- twinkle-1.11.0.orig/src/CMakeLists.txt	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/CMakeLists.txt	2026-09-15 15:31:01.184808595 +0200
+diff -Nru twinkle-1.11.1.orig/src/CMakeLists.txt twinkle-1.11.1/src/CMakeLists.txt
+--- twinkle-1.11.1.orig/src/CMakeLists.txt	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/CMakeLists.txt	2026-12-29 16:46:51.513353669 +0100
 @@ -101,9 +101,9 @@
  	list(APPEND twinkle_LIBS ${GSM_LIBRARY})
  endif (WITH_GSM)
@@ -84,9 +89,9 @@ diff -Nru twinkle-1.11.0.orig/src/CMakeLists.txt twinkle-1.11.0/src/CMakeLists.t
  
  target_link_libraries(twinkle-console ${twinkle_LIBS})
  
-diff -Nru twinkle-1.11.0.orig/src/gui/CMakeLists.txt twinkle-1.11.0/src/gui/CMakeLists.txt
---- twinkle-1.11.0.orig/src/gui/CMakeLists.txt	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/CMakeLists.txt	2026-09-15 15:40:03.864604435 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/CMakeLists.txt twinkle-1.11.1/src/gui/CMakeLists.txt
+--- twinkle-1.11.1.orig/src/gui/CMakeLists.txt	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/CMakeLists.txt	2026-12-29 16:46:51.513677313 +0100
 @@ -45,20 +45,21 @@
  	lang/twinkle_sv.ts
  )
@@ -127,9 +132,9 @@ diff -Nru twinkle-1.11.0.orig/src/gui/CMakeLists.txt twinkle-1.11.0/src/gui/CMak
  	list(APPEND TWINKLE_GUI-SRCS
  		akonadiaddressbook.cpp
  		kcontactstablemodel.cpp)
-diff -Nru twinkle-1.11.0.orig/src/gui/addresstablemodel.cpp twinkle-1.11.0/src/gui/addresstablemodel.cpp
---- twinkle-1.11.0.orig/src/gui/addresstablemodel.cpp	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/addresstablemodel.cpp	2026-09-15 15:31:35.530702274 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/addresstablemodel.cpp twinkle-1.11.1/src/gui/addresstablemodel.cpp
+--- twinkle-1.11.1.orig/src/gui/addresstablemodel.cpp	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/addresstablemodel.cpp	2026-12-29 16:46:51.514025277 +0100
 @@ -22,7 +22,7 @@
  AddressTableModel::AddressTableModel(QObject *parent, const list<t_address_card>& data)
  	: QAbstractTableModel(parent)
@@ -139,9 +144,9 @@ diff -Nru twinkle-1.11.0.orig/src/gui/addresstablemodel.cpp twinkle-1.11.0/src/g
  }
  
  int AddressTableModel::rowCount(const QModelIndex &parent) const
-diff -Nru twinkle-1.11.0.orig/src/gui/gui.cpp twinkle-1.11.0/src/gui/gui.cpp
---- twinkle-1.11.0.orig/src/gui/gui.cpp	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/gui.cpp	2026-09-15 15:40:30.052665431 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/gui.cpp twinkle-1.11.1/src/gui/gui.cpp
+--- twinkle-1.11.1.orig/src/gui/gui.cpp	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/gui.cpp	2026-12-29 16:46:51.514428062 +0100
 @@ -68,7 +68,7 @@
  #include "qsize.h"
  #include "qsizepolicy.h"
@@ -164,9 +169,9 @@ diff -Nru twinkle-1.11.0.orig/src/gui/gui.cpp twinkle-1.11.0/src/gui/gui.cpp
  			} else {
  				log_file->write_header(
  						"t_gui::cb_message_request",
-diff -Nru twinkle-1.11.0.orig/src/gui/historyform.cpp twinkle-1.11.0/src/gui/historyform.cpp
---- twinkle-1.11.0.orig/src/gui/historyform.cpp	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/historyform.cpp	2026-09-15 15:40:30.050133649 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/historyform.cpp twinkle-1.11.1/src/gui/historyform.cpp
+--- twinkle-1.11.1.orig/src/gui/historyform.cpp	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/historyform.cpp	2026-12-29 16:46:51.514906008 +0100
 @@ -127,7 +127,7 @@
      std::list<t_call_record> history;
  
@@ -185,9 +190,9 @@ diff -Nru twinkle-1.11.0.orig/src/gui/historyform.cpp twinkle-1.11.0/src/gui/his
                      break;
                  }
                  case HISTCOL_DIRECTION:
-diff -Nru twinkle-1.11.0.orig/src/gui/incoming_call_popup.cpp twinkle-1.11.0/src/gui/incoming_call_popup.cpp
---- twinkle-1.11.0.orig/src/gui/incoming_call_popup.cpp	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/incoming_call_popup.cpp	2026-09-15 15:31:24.334033416 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/incoming_call_popup.cpp twinkle-1.11.1/src/gui/incoming_call_popup.cpp
+--- twinkle-1.11.1.orig/src/gui/incoming_call_popup.cpp	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/incoming_call_popup.cpp	2026-12-29 16:46:51.515227572 +0100
 @@ -1,6 +1,7 @@
  #include "incoming_call_popup.h"
 -#include <QDesktopWidget>
@@ -224,9 +229,9 @@ diff -Nru twinkle-1.11.0.orig/src/gui/incoming_call_popup.cpp twinkle-1.11.0/src
  		y = defaultY;
  
  	m_view->setPosition(x, y);
-diff -Nru twinkle-1.11.0.orig/src/gui/main.cpp twinkle-1.11.0/src/gui/main.cpp
---- twinkle-1.11.0.orig/src/gui/main.cpp	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/main.cpp	2026-09-15 15:31:35.542206349 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/main.cpp twinkle-1.11.1/src/gui/main.cpp
+--- twinkle-1.11.1.orig/src/gui/main.cpp	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/main.cpp	2026-12-29 16:46:51.515525836 +0100
 @@ -26,7 +26,6 @@
  
  #include <qapplication.h>
@@ -244,9 +249,9 @@ diff -Nru twinkle-1.11.0.orig/src/gui/main.cpp twinkle-1.11.0/src/gui/main.cpp
  		qa->installTranslator(qtTranslator);
  
  		qa->setQuitOnLastWindowClosed(false);
-diff -Nru twinkle-1.11.0.orig/src/gui/messageform.h twinkle-1.11.0/src/gui/messageform.h
---- twinkle-1.11.0.orig/src/gui/messageform.h	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/messageform.h	2026-09-15 15:31:35.531943709 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/messageform.h twinkle-1.11.1/src/gui/messageform.h
+--- twinkle-1.11.1.orig/src/gui/messageform.h	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/messageform.h	2026-12-29 16:46:51.515903740 +0100
 @@ -4,7 +4,6 @@
  #include "im/msg_session.h"
  #include "phone.h"
@@ -255,9 +260,9 @@ diff -Nru twinkle-1.11.0.orig/src/gui/messageform.h twinkle-1.11.0/src/gui/messa
  #include "user.h"
  #include "ui_messageform.h"
  #include <QMainWindow>
-diff -Nru twinkle-1.11.0.orig/src/gui/mphoneform.cpp twinkle-1.11.0/src/gui/mphoneform.cpp
---- twinkle-1.11.0.orig/src/gui/mphoneform.cpp	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/mphoneform.cpp	2026-09-15 15:31:24.334033416 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/mphoneform.cpp twinkle-1.11.1/src/gui/mphoneform.cpp
+--- twinkle-1.11.1.orig/src/gui/mphoneform.cpp	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/mphoneform.cpp	2026-12-29 16:46:51.516099253 +0100
 @@ -38,7 +38,7 @@
  #include <QTextEdit>
  #include <QCheckBox>
@@ -276,9 +281,9 @@ diff -Nru twinkle-1.11.0.orig/src/gui/mphoneform.cpp twinkle-1.11.0/src/gui/mpho
      } else if (statMissedLabel->testAttribute(Qt::WA_UnderMouse)) {
  		// Open the history form, when the user clicks on the 
  		// missed calls indication.
-diff -Nru twinkle-1.11.0.orig/src/gui/osd.cpp twinkle-1.11.0/src/gui/osd.cpp
---- twinkle-1.11.0.orig/src/gui/osd.cpp	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/osd.cpp	2026-09-15 15:31:24.334033416 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/osd.cpp twinkle-1.11.1/src/gui/osd.cpp
+--- twinkle-1.11.1.orig/src/gui/osd.cpp	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/osd.cpp	2026-12-29 16:46:51.516558359 +0100
 @@ -1,9 +1,10 @@
  #include "osd.h"
  #include <QtDebug>
@@ -318,45 +323,45 @@ diff -Nru twinkle-1.11.0.orig/src/gui/osd.cpp twinkle-1.11.0/src/gui/osd.cpp
  		y = defaultY;
  
  	m_view->setPosition(x, y);
-diff -Nru twinkle-1.11.0.orig/src/gui/qml/ImageButton.qml twinkle-1.11.0/src/gui/qml/ImageButton.qml
---- twinkle-1.11.0.orig/src/gui/qml/ImageButton.qml	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/qml/ImageButton.qml	2026-09-15 15:31:51.885631651 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/qml/ImageButton.qml twinkle-1.11.1/src/gui/qml/ImageButton.qml
+--- twinkle-1.11.1.orig/src/gui/qml/ImageButton.qml	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/qml/ImageButton.qml	2026-12-29 16:46:51.516842262 +0100
 @@ -1,4 +1,4 @@
 -import QtQuick 2.0
 +import QtQuick
  
  Rectangle {
  
-diff -Nru twinkle-1.11.0.orig/src/gui/qml/TextImageButton.qml twinkle-1.11.0/src/gui/qml/TextImageButton.qml
---- twinkle-1.11.0.orig/src/gui/qml/TextImageButton.qml	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/qml/TextImageButton.qml	2026-09-15 15:31:51.885631651 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/qml/TextImageButton.qml twinkle-1.11.1/src/gui/qml/TextImageButton.qml
+--- twinkle-1.11.1.orig/src/gui/qml/TextImageButton.qml	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/qml/TextImageButton.qml	2026-12-29 16:46:51.516983034 +0100
 @@ -1,4 +1,4 @@
 -import QtQuick 2.0
 +import QtQuick
  
  Rectangle {
      id: backgroundRect
-diff -Nru twinkle-1.11.0.orig/src/gui/qml/incoming_call.qml twinkle-1.11.0/src/gui/qml/incoming_call.qml
---- twinkle-1.11.0.orig/src/gui/qml/incoming_call.qml	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/qml/incoming_call.qml	2026-09-15 15:31:51.885631651 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/qml/incoming_call.qml twinkle-1.11.1/src/gui/qml/incoming_call.qml
+--- twinkle-1.11.1.orig/src/gui/qml/incoming_call.qml	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/qml/incoming_call.qml	2026-12-29 16:46:51.517116106 +0100
 @@ -1,4 +1,4 @@
 -import QtQuick 2.0
 +import QtQuick
  
  Rectangle {
      id: rectanglePopup
-diff -Nru twinkle-1.11.0.orig/src/gui/qml/osd.qml twinkle-1.11.0/src/gui/qml/osd.qml
---- twinkle-1.11.0.orig/src/gui/qml/osd.qml	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/qml/osd.qml	2026-09-15 15:31:51.885631651 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/qml/osd.qml twinkle-1.11.1/src/gui/qml/osd.qml
+--- twinkle-1.11.1.orig/src/gui/qml/osd.qml	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/qml/osd.qml	2026-12-29 16:46:51.517230047 +0100
 @@ -1,4 +1,4 @@
 -import QtQuick 2.0
 +import QtQuick
  
  Rectangle {
      id: rectangleOsd
-diff -Nru twinkle-1.11.0.orig/src/gui/transferform.h twinkle-1.11.0/src/gui/transferform.h
---- twinkle-1.11.0.orig/src/gui/transferform.h	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/transferform.h	2026-09-15 15:31:35.531943709 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/transferform.h twinkle-1.11.1/src/gui/transferform.h
+--- twinkle-1.11.1.orig/src/gui/transferform.h	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/transferform.h	2026-12-29 16:46:51.517508271 +0100
 @@ -6,7 +6,6 @@
  #include "getaddressform.h"
  #include "phone.h"
@@ -365,9 +370,9 @@ diff -Nru twinkle-1.11.0.orig/src/gui/transferform.h twinkle-1.11.0/src/gui/tran
  #include "sockets/url.h"
  #include "user.h"
  #include "ui_transferform.h"
-diff -Nru twinkle-1.11.0.orig/src/gui/wizardform.cpp twinkle-1.11.0/src/gui/wizardform.cpp
---- twinkle-1.11.0.orig/src/gui/wizardform.cpp	2026-09-14 21:32:43.000000000 +0200
-+++ twinkle-1.11.0/src/gui/wizardform.cpp	2026-09-15 15:31:35.530702274 +0200
+diff -Nru twinkle-1.11.1.orig/src/gui/wizardform.cpp twinkle-1.11.1/src/gui/wizardform.cpp
+--- twinkle-1.11.1.orig/src/gui/wizardform.cpp	2026-12-29 15:30:00.000000000 +0100
++++ twinkle-1.11.1/src/gui/wizardform.cpp	2026-12-29 16:46:51.517635572 +0100
 @@ -98,7 +98,7 @@
  			// Skip comment
  			if (entry[0] == '#') continue;
